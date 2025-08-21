@@ -1,54 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma calculatrice</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculatrice Scientifique</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Poppins, sans-serif; }
+    body { background: #f5f5f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .container { background-color: #0d1047; padding: 2rem; border-radius: 1rem; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); }
+    form { display: flex; flex-direction: column; align-items: center; }
+    form div { display: flex; justify-content: center; flex-wrap: wrap; }
+    h2 { text-align: center; color: #fff; margin-bottom: 1rem; }
+    form input { width: 5rem; height: 5rem; display: flex; justify-content: center; align-items: center;
+                 font-size: 1.3rem; font-weight: 600; background-color: #0c0f36; color: #f5f5f5;
+                 border: none; border-radius: 0.5rem; outline: none; margin: 5px; cursor: pointer; transition: 0.2s; }
+    form input:hover { background-color: #1b1f6b; }
+    .afficheur { width: 100%; height: 4rem; font-size: 2rem; text-align: right; padding: 0.5rem 1rem;
+                 margin-bottom: 1rem; border-radius: 0.5rem; border: none; outline: none;
+                 background: #fff; color: #000; box-shadow: inset 2px 2px 8px rgba(0,0,0,0.1); }
+    .egal { background-color: #1725f0; color: #f5f5f5; }
+    .egal:hover { background-color: #0f18a5; }
+    .operateur { color: #1725f0; background-color: #dcdcdc; font-weight: bold; }
+  </style>
 </head>
 <body>
-   
-    <div class="container">
-         
-    <div class="calculator">
-        <H2>calculatrice De base</H2>
-       
-         <form action="">
-                <div>
-                    <input type="text" class="afficheur" name="resultat">
-                </div>
-            <div>
-                <input  readonly type="text" value="AC" onclick="resultat.value = ' '" class="operateur">
-                <input   readonly type="text" value="DE"onclick="resultat.value = resultat.value.toString().slice(0,-1)"class="operateur">
-                <input  readonly  type="text" value="."onclick="resultat.value += '.'" class="operateur">
-                <input  readonly type="text" value="/" onclick="resultat.value += '/'"class="operateur">
-            </div>
-            <div>
-                <input  readonly  type="text" value="7" onclick="resultat.value += '7'">
-                <input  readonly type="text"  value="8"onclick="resultat.value += '8'">
-                <input  readonly  type="text" value="9"onclick="resultat.value += '9'">
-                <input  readonly  type="text" value="*" class="operateur" onclick="resultat.value += '*'">
-            </div>
-            <div>
-                <input   readonly type="text" value="4"onclick="resultat.value += '4'">
-                <input  readonly  type="text" value="5"onclick="resultat.value += '5'">
-                <input  readonly  type="text" value="6"onclick="resultat.value += '6'">
-                <input  readonly type="text" value="-" class="operateur"onclick="resultat.value += '-'">
-            </div>
-            <div>
-                <input  readonly  type="text" value="1"onclick="resultat.value += '1'">
-                <input  readonly type="text" value="2"onclick="resultat.value += '2'">
-                <input  readonly type="text" value="3"onclick="resultat.value += '3'">
-                <input  readonly  type="text" value="+" class="operateur"onclick="resultat.value += '+'">
-            </div>
-             <div>
-                <input  readonly type="text" value="00"onclick="resultat.value += ' 00'">
-                <input  readonly  type="text" value="0"onclick="resultat.value += '0'">
-                <input  readonly type="text" value="=" class="egal "onclick="resultat.value =eval(resultat.value)">
-                <!--input pour factoriel a ajouter-->
-            </div>
-        </form>
-        </div>
-    </div>
+
+<div class="container">
+  <div class="calculator">
+    <h2>Calculatrice Scientifique</h2>
+    <form name="calc">
+      <div>
+        <input type="text" class="afficheur" name="resultat" readonly>
+      </div>
+
+      <div>
+        <input type="button" value="AC" onclick="calc.resultat.value = ''" class="operateur">
+        <input type="button" value="DE" onclick="calc.resultat.value = calc.resultat.value.toString().slice(0,-1)" class="operateur">
+        <input type="button" value="." onclick="calc.resultat.value += '.'" class="operateur">
+        <input type="button" value="/" onclick="calc.resultat.value += '/'" class="operateur">
+      </div>
+
+      <div>
+        <input type="button" value="7" onclick="calc.resultat.value += '7'">
+        <input type="button" value="8" onclick="calc.resultat.value += '8'">
+        <input type="button" value="9" onclick="calc.resultat.value += '9'">
+        <input type="button" value="*" onclick="calc.resultat.value += '*'" class="operateur">
+      </div>
+
+      <div>
+        <input type="button" value="4" onclick="calc.resultat.value += '4'">
+        <input type="button" value="5" onclick="calc.resultat.value += '5'">
+        <input type="button" value="6" onclick="calc.resultat.value += '6'">
+        <input type="button" value="-" onclick="calc.resultat.value += '-'" class="operateur">
+      </div>
+
+      <div>
+        <input type="button" value="1" onclick="calc.resultat.value += '1'">
+        <input type="button" value="2" onclick="calc.resultat.value += '2'">
+        <input type="button" value="3" onclick="calc.resultat.value += '3'">
+        <input type="button" value="+" onclick="calc.resultat.value += '+'" class="operateur">
+      </div>
+
+      <div>
+        <input type="button" value="00" onclick="calc.resultat.value += '00'">
+        <input type="button" value="0" onclick="calc.resultat.value += '0'">
+           <input type="button" value="n!" onclick="calc.resultat.value += '!'">
+        <input type="button" value="=" class="egal" onclick="calculer()"> 
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Factorielle
+  function factorielle(n) {
+    n = parseInt(n);
+    if (isNaN(n) || n < 0) return NaN;
+    if (n === 0 || n === 1) return 1;
+    let res = 1;
+    for (let i = 2; i <= n; i++) res *= i;
+    return res;
+  }
+
+  // Parse et calcule l'expression
+  function calculer() {
+    let expr = calc.resultat.value;
+    try {
+      calc.resultat.value = eval(expr);
+    } catch (e) {
+      calc.resultat.value = "Erreur";
+    }
+  }
+</script>
+
 </body>
 </html>
